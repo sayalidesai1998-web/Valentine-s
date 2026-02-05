@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You 🤍</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff1f6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Georgia, serif;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      font-size: 22px;
+      color: #333;
+      margin-bottom: 14px;
+    }
+
+    .photo {
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      min-width: 120px;
+      transition: 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff5f9e;
+      color: white;
+    }
+
+    #yesBtn:active {
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #e0e0e0;
+      color: #444;
+      position: relative;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 15px;
+      color: #444;
+      white-space: pre-line;
+    }
+
+    .heart, .kiss {
+      position: fixed;
+      font-size: 26px;
+      animation: floatUp 2s ease forwards;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes floatUp {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-200px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 🤍</h1>
+
+    <img src="us.jpg" alt="Us" class="photo">
+
+    <p>
+      I made this just to ask you something simple…  
+      but it carries everything my heart has been holding.
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 🤍</button>
+      <button id="noBtn">No 🙄</button>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const result = document.getElementById("result");
+
+    // Fake NO button (mobile + desktop)
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    function moveNo() {
+      const x = Math.random() * 140 - 70;
+      const y = Math.random() * 140 - 70;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // YES click
+    yesBtn.addEventListener("click", () => {
+      result.innerHTML = `
+My love,
+
+I don’t promise perfection —  
+but I promise presence.  
+I promise to choose you,  
+even on the days when loving feels quiet.
+
+In every lifetime,  
+in every version of me,  
+my heart still finds its way back to you.
+
+I will love you gently,  
+fiercely,  
+and without keeping count.
+
+And yet —  
+if love ever needed a number,  
+mine would still be endless.
+
+I love you 3000 ❤️
+
+I am yours —  
+now, and in all the moments waiting for us.
+
+Forever yours,  
+mushhyyyy 🤍  
+
+— cuteshhhhh🐧
+      `;
+
+      for (let i = 0; i < 16; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = window.innerHeight + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+      }
+
+      for (let i = 0; i < 7; i++) {
+        const kiss = document.createElement("div");
+        kiss.className = "kiss";
+        kiss.innerText = "💋";
+        kiss.style.left = Math.random() * window.innerWidth + "px";
+        kiss.style.top = window.innerHeight + "px";
+        document.body.appendChild(kiss);
+        setTimeout(() => kiss.remove(), 2000);
+      }
+
+      const message = encodeURIComponent(
+        "I said yes… and I choose you. Always 🤍"
+      );
+
+      setTimeout(() => {
+        window.open("https://wa.me/918169380952?text=" + message, "_blank");
+      }, 900);
+    });
+  </script>
+
+</body>
+</html>
